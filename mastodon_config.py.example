@@ -1,0 +1,19 @@
+# Mastodon API Configuration Template
+# Copy this file to mastodon_config.py and fill in your credentials
+# DO NOT commit mastodon_config.py to version control!
+
+MASTODON_INSTANCE_URL = 'https://mastodon.social'  # Your Mastodon instance URL
+ACCESS_TOKEN = 'your-access-token-here'  # Your Mastodon API access token
+
+# Optional: Client credentials (not needed for posting, but kept for reference)
+CLIENT_KEY = 'your-client-key-here'
+CLIENT_SECRET = 'your-client-secret-here'
+
+# OpenAI API Configuration (for AI post improvement assistant)
+# Optional - Get your key from https://platform.openai.com/api-keys
+OPENAI_API_KEY = 'your-openai-api-key-here'
+
+# OpenRouter.ai API Configuration (alternative AI endpoint - more reliable)
+# Optional - Get your key from https://openrouter.ai/
+OPENROUTER_API_KEY = 'your-openrouter-api-key-here'
+

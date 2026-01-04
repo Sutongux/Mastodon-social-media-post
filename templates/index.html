@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mastodon Post Preview</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📱 Mastodon Post Preview</h1>
+            <p class="subtitle">Review and approve your post before publishing</p>
+        </header>
+
+        <div class="content-wrapper">
+            <!-- Post Preview Card -->
+            <div class="card preview-card">
+                <div class="card-header">
+                    <h2>Post Preview</h2>
+                    <div class="character-count" id="characterCount">
+                        <span id="charCount">0</span> characters
+                    </div>
+                </div>
+                <div class="post-editor-wrapper">
+                    <textarea 
+                        id="postContent" 
+                        class="post-editor" 
+                        placeholder="Loading post content..."
+                        rows="15"
+                    ></textarea>
+                </div>
+                <div class="post-meta" id="postMeta" style="display: none;">
+                    <div class="meta-item">
+                        <strong>Theme:</strong> <span id="metaTheme"></span>
+                    </div>
+                    <div class="meta-item">
+                        <strong>Tone:</strong> <span id="metaTone"></span>
+                    </div>
+                    <div class="meta-item">
+                        <strong>Hashtags:</strong> <span id="metaHashtags"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Chat Assistant -->
+            <div class="card chat-card">
+                <div class="card-header">
+                    <h2>🤖 AI Post Improvement Assistant</h2>
+                    <button id="toggleChatBtn" class="btn-toggle">−</button>
+                </div>
+                <div class="chat-container" id="chatContainer">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="chat-message bot-message">
+                            <div class="message-content">
+                                <strong>AI Assistant:</strong> Hi! I'm here to help you improve your Mastodon post. 
+                                Share your feedback or ask me to make it more engaging, shorter, add more details, 
+                                or adjust the tone. What would you like to improve?
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input-wrapper">
+                        <textarea 
+                            id="chatInput" 
+                            class="chat-input" 
+                            placeholder="E.g., 'Make it more engaging', 'Shorten it', 'Add more technical details', 'Make it more casual'..."
+                            rows="2"
+                        ></textarea>
+                        <button id="sendChatBtn" class="btn btn-primary btn-send">
+                            Send
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="card action-card">
+                <div class="button-group">
+                    <button id="refreshBtn" class="btn btn-secondary">
+                        🔄 Reset to Original
+                    </button>
+                    <button id="approveBtn" class="btn btn-primary">
+                        ✅ Approve & Post to Mastodon
+                    </button>
+                </div>
+            </div>
+
+            <!-- Status Messages -->
+            <div id="statusMessage" class="status-message" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
+
